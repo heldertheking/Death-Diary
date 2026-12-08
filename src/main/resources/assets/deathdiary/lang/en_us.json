@@ -1,0 +1,13 @@
+{
+  "itemGroup.deathdiary": "Example Mod Tab",
+  "block.deathdiary.example_block": "Example Block",
+  "item.deathdiary.example_item": "Example Item",
+
+  "deathdiary.configuration.title": "Death Diary Configs",
+  "deathdiary.configuration.section.deathdiary.common.toml": "Death Diary Configs",
+  "deathdiary.configuration.section.deathdiary.common.toml.title": "Death Diary Configs",
+  "deathdiary.configuration.items": "Item List",
+  "deathdiary.configuration.logDirtBlock": "Log Dirt Block",
+  "deathdiary.configuration.magicNumberIntroduction": "Magic Number Text",
+  "deathdiary.configuration.magicNumber": "Magic Number"
+}
