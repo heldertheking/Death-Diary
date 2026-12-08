@@ -1,0 +1,10 @@
+[
+  {
+    "death": "death.attack.lava",
+    "sprite": "lava"
+  },
+  {
+    "death": "death.attack.drown",
+    "sprite": "water"
+  }
+]

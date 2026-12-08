@@ -4,6 +4,7 @@ import com.heldertheking.deathdiary.DeathDiary;
 import com.heldertheking.deathdiary.diary.DiarySession;
 import com.heldertheking.deathdiary.diary.InventoryRecorder;
 import com.heldertheking.deathdiary.recorder.DeathRecorder;
+import com.heldertheking.deathdiary.screen.DeathSprites;
 import com.heldertheking.deathdiary.screen.DiaryListScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.SpriteIconButton;
@@ -15,6 +16,7 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
@@ -59,5 +61,13 @@ public class EventHandler {
         button.setPosition(screen.width / 2 + 104, screen.height - 26);
         button.setTooltip(Tooltip.create(Component.literal("Death Diary")));
         event.addListener(button);
+    }
+
+    @SubscribeEvent
+    public static void onAddReloadListeners(AddClientReloadListenersEvent event) {
+        event.addListener(
+                Identifier.fromNamespaceAndPath("deathdiary", "death_sprites"),
+                DeathSprites.INSTANCE
+        );
     }
 }
