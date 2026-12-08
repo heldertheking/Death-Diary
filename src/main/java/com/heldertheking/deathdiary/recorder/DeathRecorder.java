@@ -1,15 +1,21 @@
 package com.heldertheking.deathdiary.recorder;
 
+import com.google.gson.JsonElement;
 import com.heldertheking.deathdiary.diary.DiaryEntry;
 import com.heldertheking.deathdiary.diary.DiarySession;
 import com.heldertheking.deathdiary.diary.DiaryStore;
 import com.heldertheking.deathdiary.diary.InventoryRecorder;
+import com.mojang.serialization.JsonOps;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.contents.TranslatableContents;
 
 import java.time.Instant;
+import java.util.Arrays;
 
 public final class DeathRecorder {
 
@@ -20,17 +26,43 @@ public final class DeathRecorder {
         if (player == null || store == null) return;
 
         InventoryRecorder.snapshot().ifPresent(inventory -> {
-            Component cause = screen.causeOfDeath;
-            String message = cause != null ? cause.getString() : "Unknown";
+            Component component = screen.causeOfDeath != null
+                    ? screen.causeOfDeath
+                    : Component.literal("Unknown");
+
+            JsonElement message = ComponentSerialization.CODEC
+                    .encodeStart(player.registryAccess().createSerializationContext(JsonOps.INSTANCE), strip(component))
+                    .getOrThrow();
+
+            String cause = component.getContents() instanceof TranslatableContents contents
+                    ? contents.getKey()
+                    : "";
+
             String dimension = player.level().dimension().identifier().toString();
 
             store.add(new DiaryEntry(
                     Instant.now(),
                     DiaryEntry.Location.of(player.blockPosition(), dimension),
                     message,
+                    cause,
                     inventory));
 
             InventoryRecorder.reset(); // prevents recording the same death twice
         });
+    }
+
+    // Keeps the text and translations, drops styling and click/hover data
+    private static Component strip(Component source) {
+        MutableComponent clean;
+        if (source.getContents() instanceof TranslatableContents t) {
+            Object[] args = Arrays.stream(t.getArgs())
+                    .map(arg -> arg instanceof Component child ? strip(child) : arg)
+                    .toArray();
+            clean = Component.translatableWithFallback(t.getKey(), t.getFallback(), args);
+        } else {
+            clean = MutableComponent.create(source.getContents());
+        }
+        source.getSiblings().forEach(sibling -> clean.append(strip(sibling)));
+        return clean;
     }
 }
