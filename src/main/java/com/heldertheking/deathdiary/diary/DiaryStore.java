@@ -12,6 +12,7 @@ import java.util.List;
 /// - {@link #reload()} - Reloads entries from JSON file.
 public interface DiaryStore {
     List<DiaryEntry> load();
+    DiaryEntry lastDeath();
     void add(DiaryEntry entry);
     void clear();
     void reload();

@@ -29,7 +29,7 @@ public record DiaryEntry(
             slots = List.copyOf(slots);
         }
 
-        /** components is opaque JSON written by the recorder; null for old entries or items without components. */
+        /** components are opaque JSON written by the recorder; null for old entries or items without components. */
         public record Slot(String itemId, int count, int slotNumber, @Nullable JsonElement components) {
             public Slot(String itemId, int count, int slotNumber) {
                 this(itemId, count, slotNumber, null);

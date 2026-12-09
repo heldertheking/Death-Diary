@@ -49,8 +49,15 @@ public class JsonDiaryStore implements DiaryStore {
     @Override
     public List<DiaryEntry> load() {
         return entries.stream()
-                .sorted(Comparator.comparing(DiaryEntry::timestamp).reversed())
+                .sorted(Comparator.comparing(DiaryEntry::timestamp))
                 .toList();
+    }
+
+    @Override
+    public DiaryEntry lastDeath() {
+        return load().stream()
+                .max(Comparator.comparing(DiaryEntry::timestamp))
+                .orElse(null);
     }
 
     @Override

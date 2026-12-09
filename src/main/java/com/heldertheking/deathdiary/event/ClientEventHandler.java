@@ -1,12 +1,18 @@
 package com.heldertheking.deathdiary.event;
 
 import com.heldertheking.deathdiary.DeathDiary;
+import com.heldertheking.deathdiary.DeathDiaryKeyMappings;
+import com.heldertheking.deathdiary.diary.DiaryEntry;
 import com.heldertheking.deathdiary.diary.DiarySession;
+import com.heldertheking.deathdiary.diary.DiaryStore;
+import com.heldertheking.deathdiary.diary.JsonDiaryStore;
 import com.heldertheking.deathdiary.recorder.InventoryRecorder;
 import com.heldertheking.deathdiary.recorder.DeathRecorder;
 import com.heldertheking.deathdiary.recorder.PlayerRecorder;
+import com.heldertheking.deathdiary.screen.DiaryDetailsScreen;
 import com.heldertheking.deathdiary.screen.sprite.TombstoneSprites;
 import com.heldertheking.deathdiary.screen.DiaryListScreen;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.SpriteIconButton;
 import net.minecraft.client.gui.components.Tooltip;
@@ -17,13 +23,11 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.client.event.*;
 
 @EventBusSubscriber(modid = DeathDiary.MODID, value = Dist.CLIENT)
 public class ClientEventHandler {
+    private final DiaryStore store = DiarySession.getStore();
 
     @SubscribeEvent
     public static void onLogin(ClientPlayerNetworkEvent.LoggingIn event) {
@@ -74,5 +78,38 @@ public class ClientEventHandler {
                 Identifier.fromNamespaceAndPath("deathdiary", "death_sprites"),
                 TombstoneSprites.INSTANCE
         );
+    }
+
+    /// Register key mappings and category
+    @SubscribeEvent
+    public static void registerBindings(RegisterKeyMappingsEvent event) {
+        event.registerCategory(DeathDiaryKeyMappings.DEATH_DIARY_CATEGORY);
+        event.register(DeathDiaryKeyMappings.OPEN_LIST_MAPPING);
+        event.register(DeathDiaryKeyMappings.OPEN_LAST_DEATH_DETAILS_MAPPING);
+    }
+
+    /// Listen on mapped keys and open screens
+    @SubscribeEvent
+    public static void onClientTick(ClientTickEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) return;
+
+        while (DeathDiaryKeyMappings.OPEN_LAST_DEATH_DETAILS_MAPPING.consumeClick()) {
+            var entry = DiarySession.getStore().lastDeath();
+
+            if (entry == null) {
+                mc.player.sendOverlayMessage(
+                        Component.translatable("message.deathdiary.no_last_death")
+                                .withStyle(ChatFormatting.RED)
+                );
+                return;
+            }
+
+            mc.setScreenAndShow(new DiaryDetailsScreen(null, entry));
+        }
+
+        while (DeathDiaryKeyMappings.OPEN_LIST_MAPPING.consumeClick()) {
+            mc.setScreenAndShow(new DiaryListScreen(null));
+        }
     }
 }

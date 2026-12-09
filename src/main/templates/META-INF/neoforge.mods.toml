@@ -6,8 +6,9 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 displayURL="https://github.com/heldertheking/Death-Diary"
-logoFile="assets/deathdiary/icon.png"
+iconFile="assets/deathdiary/icon.png"
 iconBlur = false
+bannerFile="assets/deathdiary/banner.png"
 authors="heldertheking"
 
 description='''
