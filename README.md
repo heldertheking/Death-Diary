@@ -1,25 +1,68 @@
+# Death Diary
 
-Installation information
-=======
+**Every death tells a story. Death Diary writes it down.**
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+Death Diary is a client-side NeoForge mod that keeps an illustrated journal of every time you die. Each entry records *how* you died, *where*, *when*, and exactly what you were carrying and wearing, so you can always find your way back to your gear.
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+![Tombstones overview](docs/modrinth/overview_tombstones.png)
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+## Features
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+- **Illustrated death journal:** every death gets a tombstone card. The icon reflects the cause of death, with 25+ designs, many animated.
+- **3D player preview:** see your character as they were at death: skin, pose, facing direction, held items and armor.
+- **Full inventory snapshots:** item counts, slots and components (enchantments, custom names, ...).
+- **Coordinates and dimension:** click the coordinates to get a teleport command.
+- **Timestamps and death messages:** the original death message is kept and re-rendered in your language.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+## Usage
+
+1. Play as normal. Deaths are recorded automatically.
+2. Open the **Statistics** screen and click the **Death Diary** button next to the bottom row of buttons, or use the keys below.
+3. Browse the tombstones and select one for details.
+
+| Key  | Action                              |
+|------|-------------------------------------|
+| `F7` | Open the diary                      |
+| `F8` | Open the details of your last death |
+
+Both can be rebound under *Controls > Death Diary*.
+
+## Compatibility
+
+- NeoForge, Minecraft 26.3 (NeoForge 26.3.0.119)
+- Client-side only: not needed on the server, works in singleplayer and multiplayer.
+- Never changes gameplay, drops or death mechanics. It only observes and records.
+
+## Where is my data?
+
+- Singleplayer: `<world folder>/deathdiary.json`
+- Multiplayer: `<game dir>/deathdiary/<server>-<hash>.json`
+
+## Customizing tombstones
+
+Tombstone icons are chosen from the death message translation key via `assets/deathdiary/tombstone/mappings.json`. You can add or override mappings and sprites with a resource pack, no code needed. See the wiki:
+
+- [How it works](https://github.com/heldertheking/Death-Diary/wiki/How-It-Works)
+- [Death message mapping](https://github.com/heldertheking/Death-Diary/wiki/Death-Message-Mapping)
+- [Adding tombstones](https://github.com/heldertheking/Death-Diary/wiki/Adding-Tombstones)
+- [Resource packs and modpacks](https://github.com/heldertheking/Death-Diary/wiki/Resource-Packs-and-Modpacks)
+
+## Building
+
+```
+./gradlew build
+```
+
+The jar is written to `build/libs`. Use `./gradlew runClient` to start a development client.
+
+## Feedback
+
+Found a bug or have an idea for a new tombstone? [Open an issue](https://github.com/heldertheking/Death-Diary/issues).
+
+## License
+
+Custom Non-Commercial. See [LICENSE](LICENSE).
+
+## Credits
+
+AI generation was partially used to create the animated tombstone variants. The original tombstones were made by hand, using AI generation as inspiration.
