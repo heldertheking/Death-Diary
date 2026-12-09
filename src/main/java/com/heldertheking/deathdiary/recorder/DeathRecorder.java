@@ -8,6 +8,7 @@ import com.mojang.serialization.JsonOps;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.chat.MutableComponent;
@@ -29,9 +30,10 @@ public final class DeathRecorder {
         DiaryStore store = DiarySession.getStore();
         if (player == null || store == null) return;
 
-        var inventory = InventoryRecorder.snapshot()
-                .orElse(null);
+        var inventory = InventoryRecorder.snapshot().orElse(null);
         if (inventory == null) return;
+
+        var playerSnapshot = PlayerRecorder.snapshot().orElse(null);
 
         Component component = screen.causeOfDeath != null
                 ? screen.causeOfDeath
@@ -46,15 +48,20 @@ public final class DeathRecorder {
                 : "";
 
         String dimension = player.level().dimension().identifier().toString();
+        BlockPos pos = player.blockPosition();
 
         store.add(new DiaryEntry(
                 Instant.now(),
-                DiaryEntry.Location.of(player.blockPosition(), dimension),
+                DiaryEntry.Location.of(pos.getX(), pos.getY(), pos.getZ(), dimension),
                 message,
                 cause,
-                inventory));
+                inventory,
+                playerSnapshot
+        ));
 
-        InventoryRecorder.reset(); // prevents recording the same death twice
+        // prevents recording the same death twice
+        InventoryRecorder.reset();
+        PlayerRecorder.reset();
     }
 
     /// Keeps the text and translations, drops styling and click/hover data

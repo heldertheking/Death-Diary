@@ -4,7 +4,8 @@ import com.heldertheking.deathdiary.DeathDiary;
 import com.heldertheking.deathdiary.diary.DiarySession;
 import com.heldertheking.deathdiary.recorder.InventoryRecorder;
 import com.heldertheking.deathdiary.recorder.DeathRecorder;
-import com.heldertheking.deathdiary.tombstone.TombstoneSprites;
+import com.heldertheking.deathdiary.recorder.PlayerRecorder;
+import com.heldertheking.deathdiary.screen.sprite.TombstoneSprites;
 import com.heldertheking.deathdiary.screen.DiaryListScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.SpriteIconButton;
@@ -37,6 +38,7 @@ public class ClientEventHandler {
     @SubscribeEvent
     public static void onTick(ClientTickEvent.Post event) {
         InventoryRecorder.tick();
+        PlayerRecorder.tick();
     }
 
     /// Detect player death.

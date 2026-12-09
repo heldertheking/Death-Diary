@@ -1,0 +1,5 @@
+{
+  "death.attack.lava": "deathdiary:tombstone/lava",
+  "death.attack.drown": "deathdiary:tombstone/water",
+  "death.attack.wither": "deathdiary:tombstone/withering"
+}

@@ -4,7 +4,7 @@ import com.heldertheking.deathdiary.diary.DiaryEntry;
 import com.heldertheking.deathdiary.diary.DiarySession;
 import com.heldertheking.deathdiary.diary.DiaryStore;
 import com.heldertheking.deathdiary.screen.widget.TombstoneCard;
-import com.heldertheking.deathdiary.tombstone.TombstoneSprites;
+import com.heldertheking.deathdiary.screen.sprite.TombstoneSprites;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
