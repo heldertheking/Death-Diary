@@ -2,9 +2,9 @@ package com.heldertheking.deathdiary.event;
 
 import com.heldertheking.deathdiary.DeathDiary;
 import com.heldertheking.deathdiary.diary.DiarySession;
-import com.heldertheking.deathdiary.diary.InventoryRecorder;
+import com.heldertheking.deathdiary.recorder.InventoryRecorder;
 import com.heldertheking.deathdiary.recorder.DeathRecorder;
-import com.heldertheking.deathdiary.screen.DeathSprites;
+import com.heldertheking.deathdiary.tombstone.TombstoneSprites;
 import com.heldertheking.deathdiary.screen.DiaryListScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.SpriteIconButton;
@@ -22,7 +22,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
 @EventBusSubscriber(modid = DeathDiary.MODID, value = Dist.CLIENT)
-public class EventHandler {
+public class ClientEventHandler {
 
     @SubscribeEvent
     public static void onLogin(ClientPlayerNetworkEvent.LoggingIn event) {
@@ -39,6 +39,7 @@ public class EventHandler {
         InventoryRecorder.tick();
     }
 
+    /// Detect player death.
     @SubscribeEvent
     public static void onScreen(ScreenEvent.Opening event) {
         if (event.getNewScreen() instanceof DeathScreen screen) {
@@ -46,6 +47,7 @@ public class EventHandler {
         }
     }
 
+    /// Inject custom Icon onto statistics screen.
     @SubscribeEvent
     public static void onScreenInit(ScreenEvent.Init.Post event) {
         if (!(event.getScreen() instanceof StatsScreen screen)) return;
@@ -63,11 +65,12 @@ public class EventHandler {
         event.addListener(button);
     }
 
+    /// Event listener for reloading textures or /reload command.
     @SubscribeEvent
     public static void onAddReloadListeners(AddClientReloadListenersEvent event) {
         event.addListener(
                 Identifier.fromNamespaceAndPath("deathdiary", "death_sprites"),
-                DeathSprites.INSTANCE
+                TombstoneSprites.INSTANCE
         );
     }
 }

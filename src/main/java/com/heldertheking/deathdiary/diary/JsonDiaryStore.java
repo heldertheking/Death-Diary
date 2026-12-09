@@ -13,6 +13,8 @@ import java.lang.reflect.Type;
 import java.nio.file.*;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
 
 public class JsonDiaryStore implements DiaryStore {
@@ -36,7 +38,7 @@ public class JsonDiaryStore implements DiaryStore {
             .create();
 
     private final Path file;
-    private final List<DiaryEntry> entries = new ArrayList<>();
+    private final Collection<DiaryEntry> entries = new ArrayList<>();
     private boolean writable = true;
 
     public JsonDiaryStore(Path file) {
@@ -46,7 +48,9 @@ public class JsonDiaryStore implements DiaryStore {
 
     @Override
     public List<DiaryEntry> load() {
-        return List.copyOf(entries);
+        return entries.stream()
+                .sorted(Comparator.comparing(DiaryEntry::timestamp).reversed())
+                .toList();
     }
 
     @Override
@@ -59,6 +63,11 @@ public class JsonDiaryStore implements DiaryStore {
     public void clear() {
         entries.clear();
         write();
+    }
+
+    @Override
+    public void reload() {
+        read();
     }
 
     private void read() {

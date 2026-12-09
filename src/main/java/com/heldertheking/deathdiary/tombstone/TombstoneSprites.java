@@ -1,4 +1,4 @@
-package com.heldertheking.deathdiary.screen;
+package com.heldertheking.deathdiary.tombstone;
 
 import com.google.gson.Gson;
 import net.minecraft.resources.Identifier;
@@ -14,9 +14,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 
-public class DeathSprites implements ResourceManagerReloadListener {
-    public static final DeathSprites INSTANCE = new DeathSprites();
-    private static final Logger log = LoggerFactory.getLogger(DeathSprites.class);
+public class TombstoneSprites implements ResourceManagerReloadListener {
+    public static final TombstoneSprites INSTANCE = new TombstoneSprites();
+    private static final Logger log = LoggerFactory.getLogger(TombstoneSprites.class);
     private final Map<String, String> sprites = new HashMap<>();
 
     private record Mapping(String death, String sprite) {}

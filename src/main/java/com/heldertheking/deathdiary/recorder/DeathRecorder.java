@@ -4,7 +4,6 @@ import com.google.gson.JsonElement;
 import com.heldertheking.deathdiary.diary.DiaryEntry;
 import com.heldertheking.deathdiary.diary.DiarySession;
 import com.heldertheking.deathdiary.diary.DiaryStore;
-import com.heldertheking.deathdiary.diary.InventoryRecorder;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.DeathScreen;
@@ -17,43 +16,51 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import java.time.Instant;
 import java.util.Arrays;
 
+/// DeathRecorder is responsible for recording a Death with the {@link DiaryStore}.
+///
+/// Depends on {@link InventoryRecorder} for getting a player inventory snapshot.
+/// Creates a DiaryEntry and adds it to the Store.
 public final class DeathRecorder {
 
+    /// Records the player inventory, coordinates and death reason for future reconstruction.
     @SuppressWarnings("resource")
     public static void record(DeathScreen screen) {
         LocalPlayer player = Minecraft.getInstance().player;
         DiaryStore store = DiarySession.getStore();
         if (player == null || store == null) return;
 
-        InventoryRecorder.snapshot().ifPresent(inventory -> {
-            Component component = screen.causeOfDeath != null
-                    ? screen.causeOfDeath
-                    : Component.literal("Unknown");
+        var inventory = InventoryRecorder.snapshot()
+                .orElse(null);
+        if (inventory == null) return;
 
-            JsonElement message = ComponentSerialization.CODEC
-                    .encodeStart(player.registryAccess().createSerializationContext(JsonOps.INSTANCE), strip(component))
-                    .getOrThrow();
+        Component component = screen.causeOfDeath != null
+                ? screen.causeOfDeath
+                : Component.literal("Unknown");
 
-            String cause = component.getContents() instanceof TranslatableContents contents
-                    ? contents.getKey()
-                    : "";
+        JsonElement message = ComponentSerialization.CODEC
+                .encodeStart(player.registryAccess().createSerializationContext(JsonOps.INSTANCE), strip(component))
+                .getOrThrow();
 
-            String dimension = player.level().dimension().identifier().toString();
+        String cause = component.getContents() instanceof TranslatableContents contents
+                ? contents.getKey()
+                : "";
 
-            store.add(new DiaryEntry(
-                    Instant.now(),
-                    DiaryEntry.Location.of(player.blockPosition(), dimension),
-                    message,
-                    cause,
-                    inventory));
+        String dimension = player.level().dimension().identifier().toString();
 
-            InventoryRecorder.reset(); // prevents recording the same death twice
-        });
+        store.add(new DiaryEntry(
+                Instant.now(),
+                DiaryEntry.Location.of(player.blockPosition(), dimension),
+                message,
+                cause,
+                inventory));
+
+        InventoryRecorder.reset(); // prevents recording the same death twice
     }
 
-    // Keeps the text and translations, drops styling and click/hover data
+    /// Keeps the text and translations, drops styling and click/hover data
     private static Component strip(Component source) {
         MutableComponent clean;
+
         if (source.getContents() instanceof TranslatableContents t) {
             Object[] args = Arrays.stream(t.getArgs())
                     .map(arg -> arg instanceof Component child ? strip(child) : arg)
