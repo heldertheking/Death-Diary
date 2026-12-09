@@ -16,17 +16,21 @@ sourceSets.main.resources {
     srcDir('src/generated/resources')
 
     exclude("**/*.bbmodel")
-    exclude("src/generated/**/.cache")
+    exclude(".cache/**")
 }
 
 repositories {
 }
 
 base {
-    archivesName = mod_id
+    archivesName = "${mod_id}-neoforge-${minecraft_version}"
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+tasks.named('jar', Jar).configure {
+    from('LICENSE')
+}
 
 neoForge {
     version = project.neo_version
