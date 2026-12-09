@@ -1,11 +1,13 @@
-package com.heldertheking.deathdiary.diary;
+package com.heldertheking.deathdiary.recorder;
 
+import com.heldertheking.deathdiary.diary.DiaryEntry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -17,9 +19,8 @@ public final class InventoryRecorder {
         if (player == null || !player.isAlive()) return;
 
         lastStacks.clear();
-        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
-            lastStacks.add(player.getInventory().getItem(i));
-        }
+        player.getInventory().iterator()
+                .forEachRemaining(lastStacks::add);
     }
 
     // Empty if nothing has been recorded since the last reset
