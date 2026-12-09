@@ -1,6 +1,9 @@
 package com.heldertheking.deathdiary.screen;
 
 import com.heldertheking.deathdiary.diary.DiaryEntry;
+import com.heldertheking.deathdiary.player.DiaryDummyPlayer;
+import com.heldertheking.deathdiary.player.DummyPlayerFactory;
+import com.heldertheking.deathdiary.screen.widget.PlayerPreviewWidget;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
@@ -22,8 +25,14 @@ public class DiaryDetailsScreen extends Screen {
     private static final Identifier LIST_BACKGROUND =
             Identifier.withDefaultNamespace("textures/gui/inworld_menu_list_background.png");
 
+    private static final int PLAYER_PREVIEW_HEIGHT = 80;
+    private static final int PLAYER_PREVIEW_WIDTH = PLAYER_PREVIEW_HEIGHT * 7 / 10;
+    private static final int PLAYER_PREVIEW_SCALE = Math.round(PLAYER_PREVIEW_HEIGHT * 0.43F);
+
     private final Screen parent;
     private final DiaryEntry entry;
+
+    private DiaryDummyPlayer dummy;
 
     public DiaryDetailsScreen(Screen parent, DiaryEntry entry) {
         super(Component.literal("Death Diary Details"));
@@ -33,10 +42,27 @@ public class DiaryDetailsScreen extends Screen {
 
     @Override
     protected void init() {
+        // Setup dummy
+        dummy = DummyPlayerFactory
+                .create(entry.player())
+                .orElse(null);
+
         // Setup Heading
         StringWidget heading = new StringWidget(title, font);
         heading.setPosition((width - heading.getWidth()) / 2, 12);
         addRenderableWidget(heading);
+
+        // Add Player
+        if (dummy != null) {
+            addRenderableWidget(new PlayerPreviewWidget(
+                    width / 2 - PLAYER_PREVIEW_HEIGHT / 2,   // x is the left edge, so this centres the box on width / 2
+                    VIEW_TOP + 80,
+                    PLAYER_PREVIEW_WIDTH,
+                    PLAYER_PREVIEW_HEIGHT,
+                    PLAYER_PREVIEW_SCALE,
+                    0.0625F,
+                    () -> dummy));
+        }
 
         // TODO: Draw actually data regarding death.
         StringWidget date = new StringWidget(Component.literal(TIME.format(entry.timestamp())), font);

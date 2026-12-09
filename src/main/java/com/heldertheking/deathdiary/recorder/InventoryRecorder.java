@@ -3,42 +3,43 @@ package com.heldertheking.deathdiary.recorder;
 import com.heldertheking.deathdiary.diary.DiaryEntry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.IntStream;
 
 public final class InventoryRecorder {
-    private static final List<ItemStack> lastStacks = new ArrayList<>();
+    private static List<ItemStack> lastStacks = List.of();
+    private static HolderLookup.Provider lastRegistries;
 
     public static void tick() {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null || !player.isAlive()) return;
 
-        lastStacks.clear();
-        player.getInventory().iterator()
-                .forEachRemaining(lastStacks::add);
+        lastRegistries = player.registryAccess();
+        Inventory inv = player.getInventory();
+        lastStacks = IntStream.range(0, inv.getContainerSize())
+                .mapToObj(i -> inv.getItem(i).copy()) // copy: live stacks are mutable
+                .toList();
     }
 
-    // Empty if nothing has been recorded since the last reset
     public static Optional<DiaryEntry.InventorySnapshot> snapshot() {
-        if (lastStacks.isEmpty()) return Optional.empty();
+        if (lastStacks.isEmpty() || lastRegistries == null) return Optional.empty();
 
-        List<DiaryEntry.InventorySnapshot.Slot> slots = new ArrayList<>();
-        for (int i = 0; i < lastStacks.size(); i++) {
-            ItemStack stack = lastStacks.get(i);
-            if (stack.isEmpty()) continue;
-
-            String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-            slots.add(new DiaryEntry.InventorySnapshot.Slot(id, stack.getCount(), i));
-        }
-        return Optional.of(new DiaryEntry.InventorySnapshot(slots));
+        return Optional.of(new DiaryEntry.InventorySnapshot(
+                IntStream.range(0, lastStacks.size())
+                        .filter(i -> !lastStacks.get(i).isEmpty())
+                        .mapToObj(i -> {
+                            DiaryEntry.ItemData data = StackEncoder.encode(lastStacks.get(i), lastRegistries);
+                            return new DiaryEntry.InventorySnapshot.Slot(data.itemId(), data.count(), i, data.components());
+                        })
+                        .toList()));
     }
 
     public static void reset() {
-        lastStacks.clear();
+        lastStacks = List.of();
     }
 }
