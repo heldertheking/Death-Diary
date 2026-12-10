@@ -28,6 +28,7 @@ bin/
 .DS_Store
 
 run/
+runs/
 !**/src/**/run/
 **/src/generated/**/.cache/
 repo/
