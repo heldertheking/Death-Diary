@@ -53,7 +53,7 @@ Tombstone icons are chosen from the death message translation key via `assets/de
 ./gradlew build
 ```
 
-The jar is written to `build/libs`. Use `./gradlew runClient` to start a development client.
+The jar is written to `neoforge/build/libs` / `fabric/build/libs`. Use `./gradlew :neoforge:runClient` (or `:fabric:runClient`) to start a development client.
 
 ## Feedback
 
