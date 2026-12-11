@@ -1,133 +1,75 @@
-Death Diary — Noncommercial & No-AI Source-Available License
-Copyright (c) 2026 heldertheking
+Required Notice: Copyright (c) 2026 heldertheking (https://github.com/heldertheking/Death-Diary)
 
-===========================================================================
-1. AI & MACHINE LEARNING TRAINING PROHIBITION
-===========================================================================
+# PolyForm Noncommercial License 1.0.0
 
-Notwithstanding any other provision of this License, no permission or license
-is granted to use, copy, scrape, index, or distribute the Software, its
-source code, assets, textures, or compiled binaries—in whole or in part—for
-the purpose of training, fine-tuning, evaluating, or improving any artificial
-intelligence, machine learning, large language model, or automated code/asset
-generation system. Any such use is strictly prohibited without prior written
-permission from the copyright holder.
+<https://polyformproject.org/licenses/noncommercial/1.0.0>
 
-===========================================================================
-2. POLYFORM NONCOMMERCIAL LICENSE 1.0.0
-===========================================================================
+## Acceptance
 
-Acceptance
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
 
-In order to get any license under these terms, you must agree to them as
-both strict obligations and conditions to all your licenses.
+## Copyright License
 
-Copyright License
+The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose.  However, you may only distribute the software according to [Distribution License](#distribution-license) and make changes or new works based on the software according to [Changes and New Works License](#changes-and-new-works-license).
 
-The licensor grants you a copyright license for the software to do everything
-you might do with the software that would otherwise infringe the licensor's
-copyright in it for any permitted purpose. However, you may only distribute
-the software according to Distribution Limitation and No Redistribution
-Below, and you must make changes available according to Make Available
-Changes Below.
+## Distribution License
 
-Distribution Limitation
+The licensor grants you an additional copyright license to distribute copies of the software.  Your license to distribute covers distributing the software with changes and new works permitted by [Changes and New Works License](#changes-and-new-works-license).
 
-You may distribute the software only as part of a larger work or modpack
-that is distributed free of charge, or as an unmodified fork/contribution
-hosted on public source-code platforms for noncommercial purposes.
+## Notices
 
-No Redistribution
+You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with `Required Notice:` that the licensor provided with the software.  For example:
 
-You may not sell, rent, lease, sublicense, or monetize the software, or
-include it in any paid, paywalled, subscription-gated, or ad-monetized
-product, server, modpack, or distribution platform without express written
-permission from the licensor.
+> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
 
-Make Available Changes
+## Changes and New Works License
 
-If you distribute or publicly host a modified version of the software, you
-must make the source code of your modifications publicly available under
-these same license terms and retain all original copyright and license
-notices.
+The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose.
 
-Permitted Purpose
+## Patent License
 
-A permitted purpose is any purpose other than a commercial purpose. A
-commercial purpose is any purpose intended for or directed toward commercial
-advantage or monetary compensation, including indirect monetization such
-as paid server ranks/perks tied to this mod, paywalled downloads, or
-monetized repost websites.
+The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
 
-Patent License
+## Noncommercial Purposes
 
-The licensor grants you a patent license for the software that covers
-patent claims the licensor can license, or becomes able to license, that
-you would infringe by using the software for any permitted purpose.
+Any noncommercial purpose is a permitted purpose.
 
-Notices
+## Personal Uses
 
-You must ensure that anyone who gets a copy of any part of the software from
-you also gets a copy of these terms, and the copyright notice above.
+Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.
 
-No Other Rights
+## Noncommercial Organizations
 
-These terms do not allow you to sublicense or transfer any of your licenses
-to anyone else, or prevent the licensor from granting licenses to anyone
-else. These terms do not imply any other licenses.
+Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.
 
-Patent Defense
+## Fair Use
 
-If you make any written claim that the software infringes or contributes to
-infringement of any patent, your patent license for the software granted
-under these terms ends immediately. If your company makes such a claim, your
-patent license ends immediately for work on behalf of your company.
+You may have "fair use" rights for the software under the law. These terms do not limit them.
 
-Violations
+## No Other Rights
 
-The first time you are notified in writing that you have violated any of
-these terms, or done anything with the software not covered by your licenses,
-your licenses can nonetheless continue if you comeSave the following as a plain-text file named `LICENSE` (with no file extension) in the root of your repository. It grants public access to view, fork, modify, and share your mod while explicitly prohibiting commercial monetization and AI/ML training:
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else.  These terms do not imply any other licenses.
 
-```text
-Death Diary Source-Available Non-Commercial License
-Copyright (c) 2026 heldertheking
+## Patent Defense
 
-1. Grant of Non-Commercial Rights
-Permission is hereby granted, free of charge, to any person obtaining a copy of
-this software, its source code, textures, and associated documentation files
-(the "Software"), to view, copy, modify, fork, compile, and redistribute the
-Software solely for personal, educational, and non-commercial purposes, subject
-to the conditions in this License.
+If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
 
-2. Attribution and Share-Alike
-Any redistribution of the Software or derivative works must retain the above
-copyright notice, this list of conditions, and clear attribution to the
-original author ("heldertheking"). Derivative works distributed publicly must
-be made available under these same non-commercial terms.
+## Violations
 
-3. Prohibition of Commercial Use and Monetization
-You may not sell, license, rent, or otherwise monetize the Software or any
-derivative work, in whole or in part. Prohibited commercial uses include, but
-are not limited to:
-- Selling the Software or bundling it in paid modpacks, paid downloads, or
-  paywalled access tiers;
-- Hosting the Software on commercial game servers that generate revenue through
-  paid ranks, subscriptions, loot boxes, or pay-to-win perks;
-- Re-uploading the Software to third-party websites or launchers that display
-  advertisements or collect download revenue without explicit written permission
-  from the author.
+The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice.  Otherwise, all your licenses end immediately.
 
-4. Prohibition of AI and Machine Learning Training
-Automated scraping, dataset inclusion, fine-tuning, or training of artificial
-intelligence, large language models, code-generation models, or image-generation
-models using any portion of this Software (including source code, assets, and
-documentation) is strictly prohibited without prior written consent from the
-author.
+## No Liability
 
-5. Disclaimer of Warranty
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE
-USE OF THE SOFTWARE.
+***As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these terms, and the **software** is the software the licensor makes available under these terms.
+
+**You** refers to the individual or entity agreeing to these terms.
+
+**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization.  **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.  Control can be direct or indirect.
+
+**Your licenses** are all the licenses granted to you for the software under these terms.
+
+**Use** means anything you do with the software requiring one of your licenses.

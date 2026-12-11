@@ -1,0 +1,27 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${version}",
+    "name": "${mod_name}",
+    "description": "Tracks player deaths and logs them with position, dimension, and other metadata.",
+    "authors": ["heldertheking"],
+    "contact": {
+        "homepage": "https://github.com/heldertheking/Death-Diary",
+        "issues": "https://github.com/heldertheking/Death-Diary/issues"
+    },
+    "license": "${mod_license}",
+    "icon": "assets/${mod_id}/icon.png",
+    "environment": "client",
+    "entrypoints": {
+        "client": ["com.heldertheking.deathdiary.DeathDiaryFabric"]
+    },
+    "depends": {
+        "fabricloader": ">=${fabric_loader_version}",
+        "fabric-api": "*",
+        "minecraft": "~${minecraft_version}",
+        "java": ">=25"
+    },
+    "mixins": [
+        "${mod_id}.mixins.json"
+    ]
+}
