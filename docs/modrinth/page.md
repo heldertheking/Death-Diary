@@ -11,8 +11,7 @@
 
 ### AI Disclaimer
 ```text
-AI-generated was partially used to create the animated variants of the Tombstones. 
-All Original tombstones where made by hand using AI-generation as Inspiration.
+AI-generation was used to enhance handmade Assets and Animations
 ```
 
 ## Description
@@ -72,3 +71,4 @@ All gallery images can be found in the [GitHub Repo Docs](https://github.com/hel
 
 - Issue Tracking: https://github.com/heldertheking/Death-Diary/issues  
 - Source Code: https://github.com/heldertheking/Death-Diary  
+- Wiki: https://github.com/heldertheking/Death-Diary/wiki
