@@ -19,6 +19,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class TombstoneSpriteManager implements ResourceManagerReloadListener {
+    public static final Identifier ID = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "death_sprites");
     public static final TombstoneSpriteManager INSTANCE = new TombstoneSpriteManager();
 
     private static final Logger LOGGER = LogUtils.getLogger();

@@ -2,6 +2,7 @@ package com.heldertheking.deathdiary.diary;
 
 import com.google.gson.JsonElement;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.EquipmentSlot;
 import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
@@ -42,7 +43,7 @@ public record DiaryEntry(
             float headYaw,
             float pitch,
             String pose, // "STANDING", "CROUCHING"
-            boolean leafHanded,
+            boolean leftHanded,
             int modelParts,
             Map<EquipmentSlot, ItemData> equipment
     ) {
@@ -51,6 +52,7 @@ public record DiaryEntry(
             EQUIPMENT_SLOT_CHEST,
             EQUIPMENT_SLOT_LEGS,
             EQUIPMENT_SLOT_FEET,
+            EQUIPMENT_SLOT_MAINHAND,
             EQUIPMENT_SLOT_OFFHAND,
         }
 
