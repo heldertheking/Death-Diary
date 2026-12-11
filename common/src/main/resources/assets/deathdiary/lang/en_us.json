@@ -1,11 +1,11 @@
 {
+  "tooltip.deathdiary.statistics.icon": "Death Diary",
   "key.category.deathdiary.category": "Death Diary",
-  "key.deathdiary.open_list": "Open diary",
   "key.deathdiary.open_last_death": "Open last death details",
-
+  "key.deathdiary.open_list": "Open diary",
+  "message.deathdiary.death.unknown": "Cause of death unknown",
   "message.deathdiary.no_last_death": "You have no last death",
-
-  "screen.grid_view.title": "Death diary",
+  "screen.detail_view.title": "Death details",
   "screen.grid_view.empty": "No deaths found",
-  "screen.detail_view.title": "Death details"
+  "screen.grid_view.title": "Death diary"
 }

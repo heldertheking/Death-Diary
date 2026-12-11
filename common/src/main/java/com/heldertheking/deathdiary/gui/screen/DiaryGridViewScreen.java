@@ -6,6 +6,7 @@ import com.heldertheking.deathdiary.diary.DiarySession;
 import com.heldertheking.deathdiary.diary.DiaryStore;
 import com.heldertheking.deathdiary.gui.sprite.TombstoneSpriteManager;
 import com.heldertheking.deathdiary.gui.widget.TombstoneCard;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -76,6 +77,12 @@ public class DiaryGridViewScreen extends Screen {
                 .map(this::addWidget)
                 .forEach(cards::add);
 
+        if (entries.isEmpty()) {
+            StringWidget emptyLabel = new StringWidget(Component.translatable("screen.grid_view.empty"), font);
+            emptyLabel.setPosition(centerX(emptyLabel.getWidth()), 48);
+            addRenderableWidget(emptyLabel);
+        }
+
         Button doneButton = Button.builder(CommonComponents.GUI_DONE, _ -> onClose())
                 .bounds(centerX(200), height - 26, 200, 20)
                 .build();
@@ -90,9 +97,9 @@ public class DiaryGridViewScreen extends Screen {
 
     private TombstoneCard createTombstoneCard(DiaryEntry entry) {
         return new TombstoneCard(
-                TombstoneSpriteManager.INSTANCE.get(entry.cause()),
+                0, 0, CARD_WIDTH, CARD_HEIGHT,
                 Component.literal(Constants.TIME_FORMATTER.format(entry.timestamp())),
-                CARD_WIDTH, CARD_HEIGHT,
+                TombstoneSpriteManager.INSTANCE.get(entry.cause()),
                 () -> Minecraft.getInstance().setScreenAndShow(new DiaryDetailsViewScreen(this, entry))
         );
     }
@@ -168,7 +175,7 @@ public class DiaryGridViewScreen extends Screen {
 
     @Override
     public boolean mouseClicked(@NonNull MouseButtonEvent event, boolean doubleClick) {
-        if (maxScroll() > 0 && event.button() == 0) {
+        if (maxScroll() > 0 && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             Scrollbar bar = scrollbar();
             int viewBottom = height - SCREEN_FOOTER_HEIGHT;
             boolean onScrollbar = event.x() >= bar.x && event.x() < bar.x + SCROLLBAR_WIDTH
@@ -202,8 +209,11 @@ public class DiaryGridViewScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.setScreenAndShow(parent);
-        parent.setFocused(null);
+        // Plain setScreen (like vanilla) instead of setScreenAndShow, which forces an extra frame render mid-input
+        minecraft.gui.setScreen(parent);
+        if (parent != null) {
+            parent.setFocused(null);
+        }
     }
 
     // ===========================
