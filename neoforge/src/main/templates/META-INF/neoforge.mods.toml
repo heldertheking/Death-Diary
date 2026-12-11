@@ -15,9 +15,6 @@ description='''
 Tracks player deaths and logs them with position, dimension, and other metadata.
 '''
 
-[[accessTransformers]]
-file="META-INF/accesstransformer.cfg"
-
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
